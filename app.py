@@ -101,7 +101,7 @@ def style_chart(fig, height=255):
     )
 
 
-def render_trace(panel, decision, cursor, failed, row, confidence):
+def render_trace(panel, decision, cursor, failed, row, confidence, budget):
     with panel.container():
         step = decision.steps[cursor]
         done = decision.reason is not None
@@ -126,9 +126,14 @@ def render_trace(panel, decision, cursor, failed, row, confidence):
         cards = st.columns(4)
         cards[0].metric("Decision", output)
         cards[1].metric("Confidence", f"{step.confidence:.1%}")
-        cards[2].metric("Cost spent", f"{step.cost:g} / {TOTAL_COST:g}")
-        cards[3].metric("Final savings" if done else "Reads so far",
-                        f"{1 - step.cost / TOTAL_COST:.1%}" if done else f"{cursor} / {len(SENSORS)}")
+        cards[2].metric("Cost spent / budget", f"{step.cost:g} / {budget:g}")
+        if done:
+            full_cost = sum(sensor.cost for i, sensor in enumerate(SENSORS) if i not in failed)
+            savings = f"{1 - step.cost / full_cost:.1%}" if full_cost else "N/A"
+            cards[3].metric("Savings vs. full", savings,
+                            help="Compared with reading every available sensor without a budget limit.")
+        else:
+            cards[3].metric("Reads so far", f"{cursor} / {len(SENSORS) - len(failed)}")
         status_line = f"Step {cursor} · Ground truth {int(row[TARGET])} · {decision.reason}" if done else (
             f"Step {cursor} · {SENSORS[step.sensor].name} acquired" if cursor else
             "Step 0 · Class prior before sensor acquisition"
@@ -203,10 +208,10 @@ def show_benchmarks(report):
         curve = pd.DataFrame(report["threshold_sweep"])
         curve["selective_risk"] = pd.to_numeric(curve.selective_risk)
         fig = px.line(curve, x="coverage", y="selective_risk", color="policy",
-                      color_discrete_map=COLORS, markers=True, hover_data=["threshold"],
+                      color_discrete_map=COLORS, markers=True, hover_data={"threshold": ":.0%"},
                       labels={"coverage": "Coverage", "selective_risk": "Selective risk"})
-        fig.update_xaxes(tickformat=".0%")
-        fig.update_yaxes(tickformat=".0%")
+        fig.update_xaxes(tickformat=".0%", hoverformat=".2%")
+        fig.update_yaxes(tickformat=".0%", hoverformat=".2%")
         st.plotly_chart(style_chart(fig, 285))
         st.caption("Nominal test rows across confidence thresholds.")
 
@@ -287,14 +292,14 @@ with live:
         restart()
         while True:
             trace = st.session_state.replay_steps
-            render_trace(panel, trace, len(trace.steps) - 1, failed, row, confidence)
+            render_trace(panel, trace, len(trace.steps) - 1, failed, row, confidence, budget)
             if trace.reason is not None:
                 break
             time.sleep(.47)
             advance()
         st.rerun()
     trace = st.session_state.replay_steps
-    render_trace(panel, trace, len(trace.steps) - 1, failed, row, confidence)
+    render_trace(panel, trace, len(trace.steps) - 1, failed, row, confidence, budget)
 
 
 
