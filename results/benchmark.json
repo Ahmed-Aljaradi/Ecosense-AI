@@ -1,0 +1,696 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "scikit_learn": "1.8.0"
+  },
+  "dataset_sha256": "c090ee5c94b61762bfec9d22767864490b51030f98cca030f02822468db25d9c",
+  "eda": {
+    "splits": {
+      "train": {
+        "rows": 1462,
+        "start": "2017-12-22 10:49:41",
+        "end": "2017-12-22 23:59:33",
+        "classes": {
+          "0": 637,
+          "1": 205,
+          "2": 257,
+          "3": 363
+        }
+      },
+      "validation": {
+        "rows": 1912,
+        "start": "2017-12-23 00:00:34",
+        "end": "2017-12-23 16:29:34",
+        "classes": {
+          "0": 1518,
+          "1": 238,
+          "2": 156,
+          "3": 0
+        }
+      },
+      "calibration": {
+        "rows": 4710,
+        "start": "2017-12-23 16:30:05",
+        "end": "2017-12-26 09:10:01",
+        "classes": {
+          "0": 4322,
+          "1": 16,
+          "2": 242,
+          "3": 130
+        }
+      },
+      "test": {
+        "rows": 2045,
+        "start": "2018-01-10 15:25:48",
+        "end": "2018-01-11 09:00:09",
+        "classes": {
+          "0": 1751,
+          "1": 0,
+          "2": 93,
+          "3": 201
+        }
+      }
+    },
+    "training_feature_ranges": {
+      "S6_PIR": [
+        0.0,
+        1.0
+      ],
+      "S7_PIR": [
+        0.0,
+        1.0
+      ],
+      "S1_Light": [
+        0.0,
+        165.0
+      ],
+      "S2_Light": [
+        0.0,
+        258.0
+      ],
+      "S3_Light": [
+        0.0,
+        280.0
+      ],
+      "S4_Light": [
+        0.0,
+        74.0
+      ],
+      "S1_Temp": [
+        24.94,
+        26.38
+      ],
+      "S2_Temp": [
+        24.75,
+        29.0
+      ],
+      "S3_Temp": [
+        24.5,
+        26.19
+      ],
+      "S4_Temp": [
+        25.38,
+        26.56
+      ],
+      "S1_Sound": [
+        0.06,
+        3.84
+      ],
+      "S2_Sound": [
+        0.04,
+        3.44
+      ],
+      "S3_Sound": [
+        0.05,
+        3.67
+      ],
+      "S4_Sound": [
+        0.05,
+        3.4
+      ],
+      "S5_CO2": [
+        380.0,
+        1270.0
+      ]
+    },
+    "median_gap_seconds": 31.0
+  },
+  "operating_confidence": 0.8,
+  "random_seeds": [
+    17,
+    29,
+    43,
+    61,
+    79
+  ],
+  "sensor_costs": {
+    "Motion": 1.0,
+    "Light": 1.5,
+    "Temperature": 2.0,
+    "Sound": 3.0,
+    "CO\u2082": 5.0
+  },
+  "fixed_order": [
+    "Light",
+    "Sound",
+    "Motion",
+    "Temperature",
+    "CO\u2082"
+  ],
+  "selection": {
+    "leaf_limit": 3,
+    "validation_mask_macro_f1": {
+      "3": 0.47053879321131076,
+      "5": 0.4370105430613084
+    }
+  },
+  "calibration": {
+    "temperature": 1.1676982381652035,
+    "calibration_nll_before": 0.42494642457898685,
+    "calibration_nll_after": 0.42047092633438465
+  },
+  "scenarios": {
+    "Nominal": {
+      "Full": {
+        "accuracy": 0.8801955990220048,
+        "macro_f1": 0.33679760639489187,
+        "cost": 12.5,
+        "sensors": 5.0,
+        "coverage": 0.9066014669926651,
+        "selective_risk": 0.04638619201726002,
+        "correct_and_accepted": 0.8645476772616137,
+        "latency_ms": 0.116679706601467,
+        "p95_latency_ms": 0.2167
+      },
+      "Random": {
+        "accuracy": 0.8700244498777506,
+        "macro_f1": 0.3351479359882041,
+        "cost": 5.542982885085575,
+        "sensors": 2.285476772616137,
+        "coverage": 0.9691931540342298,
+        "selective_risk": 0.11099899091826437,
+        "correct_and_accepted": 0.8616136919315404,
+        "latency_ms": 0.085220195599022,
+        "p95_latency_ms": 0.17645999999999987
+      },
+      "Fixed": {
+        "accuracy": 0.8709046454767726,
+        "macro_f1": 0.34544334556907696,
+        "cost": 1.8330073349633251,
+        "sensors": 1.1290953545232274,
+        "coverage": 0.9853300733496333,
+        "selective_risk": 0.1181141439205955,
+        "correct_and_accepted": 0.8689486552567237,
+        "latency_ms": 0.03916953545232273,
+        "p95_latency_ms": 0.08088
+      },
+      "Adaptive": {
+        "accuracy": 0.8694376528117359,
+        "macro_f1": 0.3365898716168233,
+        "cost": 1.8305623471882642,
+        "sensors": 1.121760391198044,
+        "coverage": 0.9823960880195599,
+        "selective_risk": 0.11846689895470386,
+        "correct_and_accepted": 0.8660146699266503,
+        "latency_ms": 0.031326943765281175,
+        "p95_latency_ms": 0.06745999999999999
+      }
+    },
+    "Light outage": {
+      "Full": {
+        "accuracy": 0.8611246943765282,
+        "macro_f1": 0.33967950989848167,
+        "cost": 11.0,
+        "sensors": 4.0,
+        "coverage": 0.9095354523227384,
+        "selective_risk": 0.07903225806451608,
+        "correct_and_accepted": 0.8376528117359413,
+        "latency_ms": 0.07064581907090464,
+        "p95_latency_ms": 0.12747999999999998
+      },
+      "Random": {
+        "accuracy": 0.8558435207823961,
+        "macro_f1": 0.3249420770374447,
+        "cost": 7.700831295843521,
+        "sensors": 2.8488019559902202,
+        "coverage": 0.9238141809290954,
+        "selective_risk": 0.09220834215540974,
+        "correct_and_accepted": 0.8386308068459658,
+        "latency_ms": 0.08059487530562347,
+        "p95_latency_ms": 0.16175999999999985
+      },
+      "Fixed": {
+        "accuracy": 0.8591687041564792,
+        "macro_f1": 0.3365449156155867,
+        "cost": 4.236185819070904,
+        "sensors": 1.4635696821515893,
+        "coverage": 0.9183374083129584,
+        "selective_risk": 0.08732694355697546,
+        "correct_and_accepted": 0.8381418092909535,
+        "latency_ms": 0.039276625916870415,
+        "p95_latency_ms": 0.09111999999999998
+      },
+      "Adaptive": {
+        "accuracy": 0.8611246943765282,
+        "macro_f1": 0.33967950989848167,
+        "cost": 5.03080684596577,
+        "sensors": 2.288997555012225,
+        "coverage": 0.9139364303178484,
+        "selective_risk": 0.08132691278758697,
+        "correct_and_accepted": 0.8396088019559902,
+        "latency_ms": 0.04080987775061125,
+        "p95_latency_ms": 0.07389999999999997
+      }
+    },
+    "Measurement shift": {
+      "Full": {
+        "accuracy": 0.8772616136919316,
+        "macro_f1": 0.3380673906989696,
+        "cost": 12.5,
+        "sensors": 5.0,
+        "coverage": 0.8885085574572127,
+        "selective_risk": 0.03687396807925147,
+        "correct_and_accepted": 0.8557457212713936,
+        "latency_ms": 0.09943026894865525,
+        "p95_latency_ms": 0.1717
+      },
+      "Random": {
+        "accuracy": 0.8737408312958436,
+        "macro_f1": 0.3505792002307579,
+        "cost": 5.5219070904645475,
+        "sensors": 2.27559902200489,
+        "coverage": 0.9615647921760391,
+        "selective_risk": 0.10333604556550036,
+        "correct_and_accepted": 0.862200488997555,
+        "latency_ms": 0.07029903178484108,
+        "p95_latency_ms": 0.13617999999999994
+      },
+      "Fixed": {
+        "accuracy": 0.8645476772616137,
+        "macro_f1": 0.30182027235210107,
+        "cost": 1.8330073349633251,
+        "sensors": 1.1290953545232274,
+        "coverage": 0.9750611246943766,
+        "selective_risk": 0.11634904714142424,
+        "correct_and_accepted": 0.8616136919315404,
+        "latency_ms": 0.03608479217603912,
+        "p95_latency_ms": 0.07291999999999998
+      },
+      "Adaptive": {
+        "accuracy": 0.863080684596577,
+        "macro_f1": 0.29041896062087985,
+        "cost": 1.8819070904645476,
+        "sensors": 1.138875305623472,
+        "coverage": 0.965281173594132,
+        "selective_risk": 0.11296859169199591,
+        "correct_and_accepted": 0.8562347188264059,
+        "latency_ms": 0.02810464547677262,
+        "p95_latency_ms": 0.06519999999999995
+      }
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.9696821515892421,
+      "selective_risk": 0.09228441754916794,
+      "correct_and_accepted": 0.8801955990220048
+    },
+    {
+      "threshold": 0.6,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.9643031784841076,
+      "selective_risk": 0.08975659229208921,
+      "correct_and_accepted": 0.8777506112469438
+    },
+    {
+      "threshold": 0.7,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.9511002444987775,
+      "selective_risk": 0.07866323907455008,
+      "correct_and_accepted": 0.8762836185819071
+    },
+    {
+      "threshold": 0.75,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.9119804400977995,
+      "selective_risk": 0.0520107238605898,
+      "correct_and_accepted": 0.8645476772616137
+    },
+    {
+      "threshold": 0.8,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.9066014669926651,
+      "selective_risk": 0.04638619201726002,
+      "correct_and_accepted": 0.8645476772616137
+    },
+    {
+      "threshold": 0.85,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.8982885085574572,
+      "selective_risk": 0.03756124115405557,
+      "correct_and_accepted": 0.8645476772616137
+    },
+    {
+      "threshold": 0.9,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.8982885085574572,
+      "selective_risk": 0.03756124115405557,
+      "correct_and_accepted": 0.8645476772616137
+    },
+    {
+      "threshold": 0.95,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.858679706601467,
+      "selective_risk": 0.021070615034168516,
+      "correct_and_accepted": 0.8405867970660147
+    },
+    {
+      "threshold": 0.99,
+      "policy": "Full",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 12.5,
+      "sensors": 5.0,
+      "coverage": 0.8347188264058679,
+      "selective_risk": 0.0023432923257176164,
+      "correct_and_accepted": 0.832762836185819
+    },
+    {
+      "threshold": 0.5,
+      "policy": "Random",
+      "accuracy": 0.870122249388753,
+      "macro_f1": 0.31543674091816976,
+      "cost": 2.9420537897310512,
+      "sensors": 1.2265036674816625,
+      "coverage": 0.9997066014669926,
+      "selective_risk": 0.12962238309528473,
+      "correct_and_accepted": 0.870122249388753
+    },
+    {
+      "threshold": 0.6,
+      "policy": "Random",
+      "accuracy": 0.867481662591687,
+      "macro_f1": 0.32376487175580543,
+      "cost": 3.7888997555012227,
+      "sensors": 1.5737897310513447,
+      "coverage": 0.9995110024449878,
+      "selective_risk": 0.13219178082191785,
+      "correct_and_accepted": 0.8673838630806846
+    },
+    {
+      "threshold": 0.7,
+      "policy": "Random",
+      "accuracy": 0.8680684596577017,
+      "macro_f1": 0.3357725061005014,
+      "cost": 4.761418092909535,
+      "sensors": 1.9539364303178484,
+      "coverage": 0.9985330073349633,
+      "selective_risk": 0.13085210577864836,
+      "correct_and_accepted": 0.8678728606356968
+    },
+    {
+      "threshold": 0.75,
+      "policy": "Random",
+      "accuracy": 0.866601466992665,
+      "macro_f1": 0.32513591252665297,
+      "cost": 5.248704156479217,
+      "sensors": 2.125085574572127,
+      "coverage": 0.9877750611246944,
+      "selective_risk": 0.12564356435643564,
+      "correct_and_accepted": 0.8636674816625917
+    },
+    {
+      "threshold": 0.8,
+      "policy": "Random",
+      "accuracy": 0.8700244498777506,
+      "macro_f1": 0.3351479359882041,
+      "cost": 5.542982885085575,
+      "sensors": 2.285476772616137,
+      "coverage": 0.9691931540342298,
+      "selective_risk": 0.11099899091826437,
+      "correct_and_accepted": 0.8616136919315404
+    },
+    {
+      "threshold": 0.85,
+      "policy": "Random",
+      "accuracy": 0.873838630806846,
+      "macro_f1": 0.33678094159660404,
+      "cost": 6.5765281173594135,
+      "sensors": 2.7902200488997555,
+      "coverage": 0.9645965770171149,
+      "selective_risk": 0.10301125418229751,
+      "correct_and_accepted": 0.8652322738386308
+    },
+    {
+      "threshold": 0.9,
+      "policy": "Random",
+      "accuracy": 0.8753056234718827,
+      "macro_f1": 0.3323444241513618,
+      "cost": 7.3680195599022005,
+      "sensors": 3.100635696821516,
+      "coverage": 0.9453300733496333,
+      "selective_risk": 0.084833436788744,
+      "correct_and_accepted": 0.8651344743276284
+    },
+    {
+      "threshold": 0.95,
+      "policy": "Random",
+      "accuracy": 0.8794132029339853,
+      "macro_f1": 0.3443454091077453,
+      "cost": 7.529437652811736,
+      "sensors": 3.169095354523227,
+      "coverage": 0.9093398533007335,
+      "selective_risk": 0.06227145622714558,
+      "correct_and_accepted": 0.8527139364303179
+    },
+    {
+      "threshold": 0.99,
+      "policy": "Random",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.34191222148432704,
+      "cost": 8.22361858190709,
+      "sensors": 3.430709046454768,
+      "coverage": 0.8680684596577017,
+      "selective_risk": 0.028165840468679537,
+      "correct_and_accepted": 0.8436185819070905
+    },
+    {
+      "threshold": 0.5,
+      "policy": "Fixed",
+      "accuracy": 0.8640586797066014,
+      "macro_f1": 0.2669321119657847,
+      "cost": 1.5,
+      "sensors": 1.0,
+      "coverage": 1.0,
+      "selective_risk": 0.13594132029339856,
+      "correct_and_accepted": 0.8640586797066014
+    },
+    {
+      "threshold": 0.6,
+      "policy": "Fixed",
+      "accuracy": 0.8660146699266503,
+      "macro_f1": 0.31359322080242075,
+      "cost": 1.667237163814181,
+      "sensors": 1.069437652811736,
+      "coverage": 0.9990220048899755,
+      "selective_risk": 0.13313754282917278,
+      "correct_and_accepted": 0.8660146699266503
+    },
+    {
+      "threshold": 0.7,
+      "policy": "Fixed",
+      "accuracy": 0.8684596577017115,
+      "macro_f1": 0.33014492408525253,
+      "cost": 1.6941320293398534,
+      "sensors": 1.0919315403422982,
+      "coverage": 0.9980440097799511,
+      "selective_risk": 0.1308182263596276,
+      "correct_and_accepted": 0.867481662591687
+    },
+    {
+      "threshold": 0.75,
+      "policy": "Fixed",
+      "accuracy": 0.8713936430317848,
+      "macro_f1": 0.3483094145262871,
+      "cost": 1.8183374083129584,
+      "sensors": 1.126161369193154,
+      "coverage": 0.9858190709046455,
+      "selective_risk": 0.11805555555555558,
+      "correct_and_accepted": 0.8694376528117359
+    },
+    {
+      "threshold": 0.8,
+      "policy": "Fixed",
+      "accuracy": 0.8709046454767726,
+      "macro_f1": 0.34544334556907696,
+      "cost": 1.8330073349633251,
+      "sensors": 1.1290953545232274,
+      "coverage": 0.9853300733496333,
+      "selective_risk": 0.1181141439205955,
+      "correct_and_accepted": 0.8689486552567237
+    },
+    {
+      "threshold": 0.85,
+      "policy": "Fixed",
+      "accuracy": 0.8694376528117359,
+      "macro_f1": 0.3365898716168233,
+      "cost": 1.8403422982885085,
+      "sensors": 1.130562347188264,
+      "coverage": 0.9838630806845966,
+      "selective_risk": 0.11829025844930419,
+      "correct_and_accepted": 0.867481662591687
+    },
+    {
+      "threshold": 0.9,
+      "policy": "Fixed",
+      "accuracy": 0.8694376528117359,
+      "macro_f1": 0.3365898716168233,
+      "cost": 1.8819070904645476,
+      "sensors": 1.138875305623472,
+      "coverage": 0.9814180929095354,
+      "selective_risk": 0.11858495266567015,
+      "correct_and_accepted": 0.8650366748166259
+    },
+    {
+      "threshold": 0.95,
+      "policy": "Fixed",
+      "accuracy": 0.8806845965770171,
+      "macro_f1": 0.39463823738292947,
+      "cost": 2.041320293398533,
+      "sensors": 1.2009779951100243,
+      "coverage": 0.9633251833740831,
+      "selective_risk": 0.10761421319796949,
+      "correct_and_accepted": 0.8596577017114915
+    },
+    {
+      "threshold": 0.99,
+      "policy": "Fixed",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 5.77921760391198,
+      "sensors": 2.479706601466993,
+      "coverage": 0.8410757946210269,
+      "selective_risk": 0.009302325581395321,
+      "correct_and_accepted": 0.8332518337408313
+    },
+    {
+      "threshold": 0.5,
+      "policy": "Adaptive",
+      "accuracy": 0.8640586797066014,
+      "macro_f1": 0.2669321119657847,
+      "cost": 1.5,
+      "sensors": 1.0,
+      "coverage": 1.0,
+      "selective_risk": 0.13594132029339856,
+      "correct_and_accepted": 0.8640586797066014
+    },
+    {
+      "threshold": 0.6,
+      "policy": "Adaptive",
+      "accuracy": 0.8831295843520782,
+      "macro_f1": 0.4052032740891707,
+      "cost": 1.569437652811736,
+      "sensors": 1.034718826405868,
+      "coverage": 1.0,
+      "selective_risk": 0.11687041564792178,
+      "correct_and_accepted": 0.8831295843520782
+    },
+    {
+      "threshold": 0.7,
+      "policy": "Adaptive",
+      "accuracy": 0.8831295843520782,
+      "macro_f1": 0.4052032740891707,
+      "cost": 1.569437652811736,
+      "sensors": 1.034718826405868,
+      "coverage": 1.0,
+      "selective_risk": 0.11687041564792178,
+      "correct_and_accepted": 0.8831295843520782
+    },
+    {
+      "threshold": 0.75,
+      "policy": "Adaptive",
+      "accuracy": 0.8797066014669926,
+      "macro_f1": 0.3902577821683684,
+      "cost": 1.6550122249388752,
+      "sensors": 1.0811735941320293,
+      "coverage": 0.9960880195599022,
+      "selective_risk": 0.11732940598919983,
+      "correct_and_accepted": 0.8792176039119804
+    },
+    {
+      "threshold": 0.8,
+      "policy": "Adaptive",
+      "accuracy": 0.8694376528117359,
+      "macro_f1": 0.3365898716168233,
+      "cost": 1.8305623471882642,
+      "sensors": 1.121760391198044,
+      "coverage": 0.9823960880195599,
+      "selective_risk": 0.11846689895470386,
+      "correct_and_accepted": 0.8660146699266503
+    },
+    {
+      "threshold": 0.85,
+      "policy": "Adaptive",
+      "accuracy": 0.8694376528117359,
+      "macro_f1": 0.3365898716168233,
+      "cost": 1.8305623471882642,
+      "sensors": 1.121760391198044,
+      "coverage": 0.9823960880195599,
+      "selective_risk": 0.11846689895470386,
+      "correct_and_accepted": 0.8660146699266503
+    },
+    {
+      "threshold": 0.9,
+      "policy": "Adaptive",
+      "accuracy": 0.8694376528117359,
+      "macro_f1": 0.3365898716168233,
+      "cost": 1.8378973105134475,
+      "sensors": 1.1242053789731052,
+      "coverage": 0.9814180929095354,
+      "selective_risk": 0.11858495266567015,
+      "correct_and_accepted": 0.8650366748166259
+    },
+    {
+      "threshold": 0.95,
+      "policy": "Adaptive",
+      "accuracy": 0.8806845965770171,
+      "macro_f1": 0.39463823738292947,
+      "cost": 1.9821515892420538,
+      "sensors": 1.1823960880195599,
+      "coverage": 0.9682151589242054,
+      "selective_risk": 0.10757575757575755,
+      "correct_and_accepted": 0.8640586797066014
+    },
+    {
+      "threshold": 0.99,
+      "policy": "Adaptive",
+      "accuracy": 0.8801955990220048,
+      "macro_f1": 0.33679760639489187,
+      "cost": 3.737163814180929,
+      "sensors": 2.3711491442542787,
+      "coverage": 0.8762836185819071,
+      "selective_risk": 0.0239955357142857,
+      "correct_and_accepted": 0.8552567237163814
+    }
+  ],
+  "full_logistic_diagnostic": {
+    "accuracy": 0.9012224938875305,
+    "macro_f1": 0.46524311953713005
+  }
+}

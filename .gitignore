@@ -1,0 +1,11 @@
+/.venv/
+/data/
+/artifacts/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.DS_Store
+Thumbs.db
+/.playwright-cli/
+/output/
