@@ -8,6 +8,10 @@ EcoSense AI estimates room occupancy from the environmental sensors it chooses t
 
 On 2,045 chronological UCI test rows, adaptive acquisition used **85.4% less simulated sensor cost** than full acquisition. Forced accuracy was **86.94%** versus **88.02%**. Fixed ordering achieved similar savings and slightly better forced accuracy and macro F1 than adaptive acquisition on this split.
 
+## User Guide
+
+[Download EcoSense AI — User Guide & Technical Overview (PDF)](docs/EcoSense_AI_User_Guide.pdf) for the dashboard walkthrough, worked examples, and local setup instructions.
+
 ## Dashboard
 
 ![Acquisition lab showing the sensor reads, confidence trace, estimated savings, and final prediction](docs/acquisition-lab.png)
