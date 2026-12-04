@@ -1,18 +1,22 @@
 """Streamlit interface for the EcoSense AI experiment."""
 
 import json
+import logging
 import time
+from zipfile import BadZipFile
 
 import joblib
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from threadpoolctl import threadpool_limits
 
 from ecosense.data import (
-    ARTIFACT, REPORT, SENSORS, TARGET, TIMESTAMP, TOTAL_COST, RecordedRow,
+    ARTIFACT, DEPLOYMENT_MODEL, REPORT, SENSORS, TARGET, TIMESTAMP, TOTAL_COST, RecordedRow,
     chronological_split, load_data,
 )
+from ecosense.experiment import dataset_hash, fit_partial_model
 from ecosense.policy import Decision, Engine, POLICIES
 
 st.set_page_config(page_title="EcoSense AI | Sensor lab", page_icon="◉", layout="wide")
@@ -68,14 +72,19 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-@st.cache_resource
-def get_engine(version):
-    return Engine(joblib.load(ARTIFACT)["model"])
-
-
-@st.cache_data
-def get_test():
-    return chronological_split(load_data())["test"].reset_index(drop=True)
+@st.cache_resource(show_spinner="Loading UCI data and occupancy model…")
+def load_dashboard(local_artifact, packaged_artifact, version):
+    splits = chronological_split(load_data())
+    if local_artifact.exists():
+        model = joblib.load(local_artifact)["model"]
+    else:
+        artifact = joblib.load(packaged_artifact) if packaged_artifact.exists() else None
+        if artifact is not None and artifact["dataset_sha256"] == dataset_hash():
+            model = artifact["model"]
+        else:
+            with threadpool_limits(limits=1):
+                model, _, _ = fit_partial_model(splits)
+    return Engine(model), splits["test"].reset_index(drop=True)
 
 
 @st.cache_data
@@ -215,12 +224,15 @@ def show_benchmarks(report):
                "predictions. Acquisition cost is simulated. Latency measures in-process replay.")
 
 
-if not ARTIFACT.exists():
-    st.info("Build the local model with `python -m ecosense.experiment all`, then reload.")
+artifact_version = tuple(
+    path.stat().st_mtime_ns if path.exists() else None for path in (ARTIFACT, DEPLOYMENT_MODEL)
+)
+try:
+    engine, test = load_dashboard(ARTIFACT, DEPLOYMENT_MODEL, artifact_version)
+except (OSError, BadZipFile, ValueError):
+    logging.getLogger(__name__).exception("Dashboard initialization failed")
+    st.error("Could not load the UCI data or occupancy model. Reload to try again.")
     st.stop()
-
-engine = get_engine(artifact_version := ARTIFACT.stat().st_mtime_ns)
-test = get_test()
 report = get_report(REPORT.stat().st_mtime_ns) if REPORT.exists() else None
 
 with st.sidebar:

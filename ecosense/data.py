@@ -12,6 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "Occupancy_Estimation.csv"
 ARTIFACT = ROOT / "artifacts" / "model.joblib"
+DEPLOYMENT_MODEL = ROOT / "ecosense" / "assets" / "occupancy_model.joblib"
 REPORT = ROOT / "results" / "benchmark.json"
 TARGET = "Room_Occupancy_Count"
 TIMESTAMP = "timestamp"
@@ -72,7 +73,6 @@ def chronological_split(frame):
         "calibration": frame.loc[(times >= validation_end) & (times < calibration_end)],
         "test": frame.loc[times >= calibration_end],
     }
-
 
 
 class RecordedRow:

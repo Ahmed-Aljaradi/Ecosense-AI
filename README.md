@@ -1,5 +1,7 @@
 # EcoSense AI
 
+Maintained by [Ahmed Aljaradi](https://github.com/Ahmed-Aljaradi).
+
 EcoSense AI estimates room occupancy from the environmental sensors it chooses to read. At each step, it predicts if calibrated confidence is high enough, acquires the most informative affordable sensor group, or abstains after exhausting the budget or available sensors.
 
 On 2,045 chronological UCI test rows, adaptive acquisition used **85.4% less simulated sensor cost** than full acquisition. Forced accuracy was **86.94%** versus **88.02%**. Fixed ordering achieved similar savings and slightly better forced accuracy and macro F1 than adaptive acquisition on this split.
@@ -14,16 +16,15 @@ The acquisition screenshot shows test row 200. The Streamlit lab can replay a te
 
 ## Run locally
 
-Use Python 3.12. Training and inference run on CPU. The first experiment downloads the public UCI ZIP and caches its CSV in `data/`. Generated model files stay in `artifacts/`.
+Use Python 3.12. Training and inference run on CPU. The dashboard downloads the public UCI ZIP on first use and caches the CSV in `data/`. It reuses the compact model from the published benchmark and caches the initialized model across sessions. If no matching model is available, it fits and calibrates a model using the original chronological protocol. Models from local experiments stay in `artifacts/`.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m ecosense.experiment all
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-On macOS or Linux, use `.venv/bin/python` in place of `.venv\Scripts\python.exe`. To train without benchmarking, use `python -m ecosense.experiment train` in the project environment. To reuse the trained artifact, use `python -m ecosense.experiment benchmark`. This rewrites the measured [benchmark JSON](results/benchmark.json), and latency will vary by machine.
+On macOS or Linux, use `.venv/bin/python` in place of `.venv\Scripts\python.exe`. To reproduce training and evaluation together, run `python -m ecosense.experiment all`. To train without benchmarking, use `python -m ecosense.experiment train` in the project environment. To reuse the trained artifact, use `python -m ecosense.experiment benchmark`. This rewrites the measured [benchmark JSON](results/benchmark.json), and latency will vary by machine.
 
 Run the offline checks with `python -m unittest discover -s tests -v`. GitHub Actions runs the same checks on Ubuntu.
 

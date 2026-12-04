@@ -129,11 +129,16 @@ def dataset_hash():
     return hashlib.sha256(DATA.read_bytes()).hexdigest()
 
 
-def train_model(splits):
+def fit_partial_model(splits):
     train, validation, calibration = (splits[name] for name in
                                       ("train", "validation", "calibration"))
     model, selection = select_model(train, validation)
-    calibration_stats = calibrate(model, calibration)
+    return model, selection, calibrate(model, calibration)
+
+
+def train_model(splits):
+    model, selection, calibration_stats = fit_partial_model(splits)
+    train = splits["train"]
     logistic = make_pipeline(StandardScaler(), LogisticRegression(max_iter=400))
     logistic.fit(train[list(FEATURES)], train[TARGET])
     ARTIFACT.parent.mkdir(parents=True, exist_ok=True)
