@@ -1,5 +1,7 @@
 # EcoSense AI
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://ecosense-ai-aljaradi.streamlit.app/)
+
 Maintained by [Ahmed Aljaradi](https://github.com/Ahmed-Aljaradi).
 
 EcoSense AI estimates room occupancy from the environmental sensors it chooses to read. At each step, it predicts if calibrated confidence is high enough, acquires the most informative affordable sensor group, or abstains after exhausting the budget or available sensors.
@@ -16,7 +18,7 @@ The acquisition screenshot shows test row 200. The Streamlit lab can replay a te
 
 ## Run locally
 
-Use Python 3.12. Training and inference run on CPU. The dashboard downloads the public UCI ZIP on first use and caches the CSV in `data/`. It reuses the compact model from the published benchmark and caches the initialized model across sessions. If no matching model is available, it fits and calibrates a model using the original chronological protocol. Models from local experiments stay in `artifacts/`.
+Use Python 3.12 to reproduce the benchmark environment. The hosted demo also supports Python 3.14. Training and inference run on CPU. The dashboard downloads the public UCI ZIP on first use and caches the CSV in `data/`. It reuses the compact model from the published benchmark and caches the initialized model across sessions. If no matching model is available, it fits and calibrates a model using the original chronological protocol. Models from local experiments stay in `artifacts/`.
 
 ```powershell
 python -m venv .venv
